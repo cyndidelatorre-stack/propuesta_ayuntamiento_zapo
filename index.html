@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta de Capacitación — Tec de Ciudad Guzmán</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --pink: #FF85FF;
+    --pink-soft: #FFD6FF;
+    --pink-pale: #FFF0FF;
+    --black: #111111;
+    --gray: #888888;
+    --gray-light: #F5F5F5;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    color: var(--black);
+    background: var(--white);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* ── PAGE WRAPPER ── */
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 48px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 56px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--pink);
+  }
+
+  .logo-block .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    color: var(--black);
+  }
+
+  .logo-block .name span {
+    color: var(--pink);
+  }
+
+  .logo-block .tagline {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .contact-block {
+    text-align: right;
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.9;
+  }
+
+  .contact-block a {
+    color: var(--gray);
+    text-decoration: none;
+  }
+
+  /* ── PILL BADGE ── */
+  .pill {
+    display: inline-block;
+    background: var(--pink-pale);
+    color: var(--pink);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    margin-bottom: 52px;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 42px;
+    line-height: 1.15;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--pink);
+  }
+
+  .hero .subtitle {
+    font-size: 13px;
+    color: var(--gray);
+    margin-top: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero .subtitle strong {
+    color: var(--black);
+    font-weight: 500;
+  }
+
+  /* ── META ROW ── */
+  .meta-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 52px;
+    border: 1px solid #EBEBEB;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .meta-item {
+    flex: 1;
+    padding: 20px 24px;
+    border-right: 1px solid #EBEBEB;
+  }
+  .meta-item:last-child { border-right: none; }
+
+  .meta-item .label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 6px;
+  }
+
+  .meta-item .value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--black);
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 44px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pink);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .section p {
+    color: #333;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* ── MÓDULOS TABLE ── */
+  .modulos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+  }
+
+  .modulos thead th {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray);
+    font-weight: 400;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid #E8E8E8;
+  }
+
+  .modulos tbody tr {
+    border-bottom: 1px solid #F0F0F0;
+    transition: background 0.15s;
+  }
+
+  .modulos tbody tr:hover {
+    background: var(--pink-pale);
+  }
+
+  .modulos tbody td {
+    padding: 14px 14px;
+    vertical-align: top;
+    font-size: 13.5px;
+  }
+
+  .modulos .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--pink);
+    width: 36px;
+    font-weight: 300;
+  }
+
+  .modulos .mod-title {
+    font-weight: 500;
+    color: var(--black);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .modulos .mod-desc {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .modulos .hrs {
+    color: var(--gray);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .modulos .hrs span {
+    display: block;
+    color: var(--black);
+    font-weight: 500;
+  }
+
+  /* ── PRICE BLOCK ── */
+  .price-block {
+    background: var(--black);
+    border-radius: 12px;
+    padding: 40px 44px;
+    margin-bottom: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .price-block .price-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pink-soft);
+    margin-bottom: 10px;
+  }
+
+  .price-block .price-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .price-block .price-main sup {
+    font-size: 22px;
+    vertical-align: super;
+    color: var(--pink);
+  }
+
+  .price-block .price-note {
+    font-size: 11px;
+    color: #888;
+    margin-top: 8px;
+  }
+
+  .price-block .price-details {
+    text-align: right;
+  }
+
+  .price-block .price-details .line {
+    font-size: 13px;
+    color: #AAA;
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+    margin-bottom: 6px;
+  }
+
+  .price-block .price-details .line .desc {
+    color: #888;
+  }
+
+  .price-block .price-details .line .amt {
+    color: var(--white);
+    font-weight: 500;
+    min-width: 90px;
+    text-align: right;
+  }
+
+  .price-block .price-details .total-line {
+    border-top: 1px solid #333;
+    padding-top: 8px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--white);
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+  }
+
+  .price-block .price-details .total-line .desc { color: #BBB; }
+  .price-block .price-details .total-line .amt {
+    color: var(--pink);
+    font-weight: 500;
+    min-width: 90px;
+    text-align: right;
+  }
+
+  /* ── ENTREGABLES ── */
+  .entregables-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 4px;
+  }
+
+  .entregable-card {
+    border: 1px solid #EBEBEB;
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+
+  .entregable-card .icon {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .entregable-card .e-title {
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+
+  .entregable-card .e-desc {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── SIGNATURE ── */
+  .sig-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 60px;
+    padding-top: 32px;
+    border-top: 1px solid var(--pink);
+  }
+
+  .sig-block .sig-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    color: var(--black);
+    font-style: italic;
+  }
+
+  .sig-block .sig-name span { color: var(--pink); }
+
+  .sig-block .sig-info {
+    text-align: right;
+    font-size: 11px;
+    color: var(--gray);
+    line-height: 2;
+    letter-spacing: 0.04em;
+  }
+
+  .date-tag {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.08em;
+    margin-bottom: 48px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { font-size: 13px; }
+    .page { padding: 40px 32px; }
+    .price-block { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-block">
+      <div class="name">Cyndi <span>de la Torre</span></div>
+      <div class="tagline">Facilitadora · Autora · Consultora</div>
+    </div>
+    <div class="contact-block">
+      <a href="https://cyndidelatorre.com">cyndidelatorre.com</a><br>
+      cyndi.delatorre@gmail.com<br>
+      614-170-4597<br>
+      Ciudad Guzmán, Jalisco
+    </div>
+  </header>
+
+  <!-- DATE -->
+  <div class="date-tag">Zapotiltic, Jalisco — 1 de julio de 2026</div>
+
+  <!-- PARA -->
+  <div class="section">
+    <div class="section-label">Dirigido a</div>
+    <p>
+      <strong>Luis Ramón Negrete</strong><br>
+      Director de Desarrollo Económico<br>
+      H. Ayuntamiento de Zapotiltic
+    </p>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="pill">Propuesta de capacitación</div>
+    <h1>Líderes que<br><em>sueltan, confían</em><br>y transforman.</h1>
+    <p class="subtitle">
+      Programa de desarrollo directivo para <strong>direcciones del Ayuntamiento</strong><br>
+      40 horas · Modalidad mixta (presencial + asíncrona)
+    </p>
+  </div>
+
+  <!-- META -->
+  <div class="meta-row">
+    <div class="meta-item">
+      <div class="label">Grupo</div>
+      <div class="value">25 personas</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Duración total</div>
+      <div class="value">40 horas</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Fecha propuesta</div>
+      <div class="value">Sem. 20 jul</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Modalidad</div>
+      <div class="value">Mixta</div>
+    </div>
+  </div>
+
+  <!-- POR QUÉ -->
+  <div class="section">
+    <div class="section-label">El punto de partida</div>
+    <p>
+      Los líderes de departamento llegan a sus puestos por su excelencia técnica. Eso es un activo. Y también puede convertirse en el obstáculo más sutil del liderazgo: la dificultad para soltar, para confiar en el equipo, para comunicarse desde la escucha y no desde la instrucción. Este programa parte de ahí, de la persona antes que del puesto, para que las herramientas de liderazgo tengan raíces reales y no sean técnicas prestadas.
+    </p>
+  </div>
+
+  <!-- MÓDULOS -->
+  <div class="section">
+    <div class="section-label">Contenido del programa — 5 módulos</div>
+    <table class="modulos">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Módulo</th>
+          <th>Hrs presenciales</th>
+          <th>Hrs asíncronas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td>
+            <span class="mod-title">Quién soy como líder</span>
+            <span class="mod-desc">Modelos mentales, identidad de liderazgo y propósito personal. Diagnóstico inicial de competencias.</span>
+          </td>
+          <td class="hrs"><span>4 hrs</span>presencial</td>
+          <td class="hrs"><span>5 hrs</span>asíncrono</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td>
+            <span class="mod-title">Conversaciones que transforman</span>
+            <span class="mod-desc">Escucha activa, feedback efectivo y comunicación consciente con colaboradores.</span>
+          </td>
+          <td class="hrs"><span>4 hrs</span>presencial</td>
+          <td class="hrs"><span>5 hrs</span>asíncrono</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td>
+            <span class="mod-title">El arte de confiar y soltar</span>
+            <span class="mod-desc">Delegación efectiva, desarrollo de talento y construcción de confianza en el equipo.</span>
+          </td>
+          <td class="hrs"><span>4 hrs</span>presencial</td>
+          <td class="hrs"><span>5 hrs</span>asíncrono</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td>
+            <span class="mod-title">Decidir con claridad</span>
+            <span class="mod-desc">Toma de decisiones bajo presión, pensamiento crítico y gestión constructiva del conflicto.</span>
+          </td>
+          <td class="hrs"><span>3 hrs</span>presencial</td>
+          <td class="hrs"><span>4 hrs</span>asíncrono</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td>
+            <span class="mod-title">Mi liderazgo en acción</span>
+            <span class="mod-desc">Integración, cierre con antes/después de competencias y plan de liderazgo personal.</span>
+          </td>
+          <td class="hrs"><span>1 hrs</span>presencial</td>
+          <td class="hrs"><span>5 hrs</span>asíncrono</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ENTREGABLES -->
+  <div class="section">
+    <div class="section-label">Qué recibe el Ayuntamiento</div>
+    <div class="entregables-grid">
+      <div class="entregable-card">
+        <div class="icon">📋</div>
+        <div class="e-title">Diagnóstico antes / después</div>
+        <div class="e-desc">Instrumento de evaluación de competencias aplicado al inicio y al cierre del programa.</div>
+      </div>
+      <div class="entregable-card">
+        <div class="icon">📔</div>
+        <div class="e-title">Bitácora de liderazgo</div>
+        <div class="e-desc">Cada participante construye su propia bitácora de aprendizaje y compromisos a lo largo del programa.</div>
+      </div>
+      <div class="entregable-card">
+        <div class="icon">📜</div>
+        <div class="e-title">Constancias de participación</div>
+        <div class="e-desc">Constancia oficial por las 40 horas del programa, expedida por la facilitadora.</div>
+      </div>
+      <div class="entregable-card">
+        <div class="icon">🗺️</div>
+        <div class="e-title">Plan de liderazgo personal</div>
+        <div class="e-desc">Entregable final: cada participante define compromisos concretos de mejora para los próximos 90 días.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRECIO -->
+  <div class="price-block">
+    <div>
+      <div class="price-label">Inversión total</div>
+      <div style="font-size:16px; color:#666; text-decoration:line-through; margin-bottom:2px; font-family:'DM Sans',sans-serif; font-weight:300;">$35,000 MXN</div>
+      <div class="price-main"><sup>$</sup>29,000</div>
+      <div class="price-note">MXN · Sin IVA · Personas físicas, servicios profesionales</div>
+      <div style="margin-top:12px; display:inline-block; background:var(--pink); color:#111; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; padding:5px 12px; border-radius:20px; font-weight:500;">✦ Precio especial H. Ayuntamiento de Zapotiltic</div>
+    </div>
+    <div class="price-details">
+      <div class="line">
+        <span class="desc">4 sesiones presenciales (16 hrs)</span>
+        <span class="amt">incluido</span>
+      </div>
+      <div class="line">
+        <span class="desc">Materiales y actividades asíncronas</span>
+        <span class="amt">incluido</span>
+      </div>
+      <div class="line">
+        <span class="desc">Diagnóstico antes/después</span>
+        <span class="amt">incluido</span>
+      </div>
+      <div class="line">
+        <span class="desc">Constancias de participación</span>
+        <span class="amt">incluido</span>
+      </div>
+      <div class="total-line">
+        <span class="desc">Total (25 participantes)</span>
+        <span class="amt">$29,000 MXN</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGUIENTES PASOS -->
+  <div class="section">
+    <div class="section-label">Siguientes pasos</div>
+    <p>
+      — Confirmar presupuesto y fechas de inicio.<br>
+      — Proceso de alta de proveedor en el Ayuntamiento.<br>
+      — Envío de propuesta ajustada si se requieren modificaciones de contenido o inversión.<br>
+      — Inicio del programa pactado de acuerdo a agenda institucional.
+    </p>
+  </div>
+
+  <!-- BIO -->
+  <div class="section">
+    <div class="section-label">Sobre la facilitadora</div>
+    <div style="display:flex; gap:32px; align-items:flex-start;">
+      <div style="flex:1;">
+        <p style="margin-bottom:14px;">
+          Soy facilitadora, autora y consultora en liderazgo consciente, cultura organizacional y emprendimiento. Llevo más de 14 años acompañando a líderes, equipos y emprendedores a encontrar claridad, propósito y herramientas reales para transformar la forma en que trabajan y se relacionan.
+        </p>
+        <p style="margin-bottom:14px;">
+          Colaboro en el Tec de Monterrey, donde actualmente lidero estrategia de equipo en Emprendimiento Tec para la región Occidente. Inicié mi carrera en el Tecnológico Nacional de México — Ciudad Guzmán, en Contaduría y terminé la especialidad en Finanzas en Colima, cuento con maestría en Administración y otra en Educación.
+        </p>
+        <p>
+          Mi trabajo combina rigor académico con experiencia práctica: he facilitado programas para instituciones como FECHAC, UAG, COPARMEX, Parque Tecnológico Orión — Tec de Monterrey, y diversas redes de emprendimiento a nivel nacional.
+        </p>
+      </div>
+      <div style="min-width:220px; border:1px solid #EBEBEB; border-radius:10px; padding:20px 22px;">
+        <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--pink); font-weight:500; margin-bottom:14px;">Certificaciones clave</div>
+        <div style="font-size:12px; color:#444; line-height:2;">
+          <div style="padding:6px 0; border-bottom:1px solid #F0F0F0;">
+            <span style="color:var(--pink); margin-right:6px;">✦</span>
+            <strong>Diplomado en Coaching para Líderes Conscientes</strong><br>
+            <span style="color:#888; font-size:11px;">CBC — Fred Kofman · Junio 2026</span>
+          </div>
+          <div style="padding:6px 0; border-bottom:1px solid #F0F0F0;">
+            <span style="color:var(--pink); margin-right:6px;">✦</span>
+            Liderazgo Consciente<br>
+            <span style="color:#888; font-size:11px;">Conscious Business Center International</span>
+          </div>
+          <div style="padding:6px 0; border-bottom:1px solid #F0F0F0;">
+            <span style="color:var(--pink); margin-right:6px;">✦</span>
+            The Science of Well-Being<br>
+            <span style="color:#888; font-size:11px;">Yale University</span>
+          </div>
+          <div style="padding:6px 0; border-bottom:1px solid #F0F0F0;">
+            <span style="color:var(--pink); margin-right:6px;">✦</span>
+            Fundamentos en Psicología Positiva<br>
+            <span style="color:#888; font-size:11px;">Tecmilenio</span>
+          </div>
+          <div style="padding:6px 0;">
+            <span style="color:var(--pink); margin-right:6px;">✦</span>
+            Organizaciones Positivas<br>
+            <span style="color:#888; font-size:11px;">Tecmilenio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRMA -->
+  <div class="sig-block">
+    <div>
+      <div class="sig-name">Cyndi <span>de la Torre</span></div>
+      <div style="font-size:11px; color:#aaa; margin-top:6px;">Facilitadora · Coaching para Líderes Conscientes (CBC — Fred Kofman)</div>
+    </div>
+    <div class="sig-info">
+      Régimen: Personas físicas<br>
+      Servicios profesionales<br>
+      RFC disponible para trámite de alta
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
